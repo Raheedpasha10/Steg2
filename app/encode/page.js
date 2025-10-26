@@ -356,7 +356,7 @@ export default function EncodePage() {
               {/* Encode Button */}
               <Button
                 onClick={handleEncode}
-                disabled={!coverText || !secretMessage || !selectedTechnique || encoding || secretMessage.length > (capacities[selectedTechnique] || 0)}
+                disabled={!coverText || !secretMessage || !selectedTechnique || encoding}
                 className="w-full mb-4"
                 size="lg"
               >
