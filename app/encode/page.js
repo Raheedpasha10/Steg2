@@ -257,26 +257,36 @@ export default function EncodePage() {
               </div>
               
               {/* Capacity Warning */}
-              {selectedTechnique && capacities[selectedTechnique] !== undefined && (
+              {selectedTechnique && capacities[selectedTechnique] !== undefined && secretMessage.length > 0 && (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   className={`mt-4 p-3 rounded-lg ${
                     secretMessage.length <= capacities[selectedTechnique]
                       ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400'
-                      : 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400'
+                      : secretMessage.length <= capacities[selectedTechnique] * 1.2
+                      ? 'bg-yellow-50 dark:bg-yellow-900/20 text-yellow-700 dark:text-yellow-400'
+                      : 'bg-orange-50 dark:bg-orange-900/20 text-orange-700 dark:text-orange-400'
                   }`}
                 >
-                  <div className="text-sm font-semibold mb-1">Capacity</div>
+                  <div className="text-sm font-semibold mb-1">
+                    {secretMessage.length <= capacities[selectedTechnique]
+                      ? '✅ Capacity OK'
+                      : '⚠️ Capacity Warning'}
+                  </div>
                   <div className="text-xs">
                     {secretMessage.length} / {capacities[selectedTechnique]} bytes
+                    {secretMessage.length > capacities[selectedTechnique] && 
+                      ' - May not encode perfectly, but you can still try!'}
                   </div>
                   <div className="w-full h-2 bg-white/50 rounded-full overflow-hidden mt-2">
                     <div
                       className={`h-full transition-all ${
                         secretMessage.length <= capacities[selectedTechnique]
                           ? 'bg-green-500'
-                          : 'bg-red-500'
+                          : secretMessage.length <= capacities[selectedTechnique] * 1.2
+                          ? 'bg-yellow-500'
+                          : 'bg-orange-500'
                       }`}
                       style={{
                         width: `${Math.min(100, (secretMessage.length / capacities[selectedTechnique]) * 100)}%`
