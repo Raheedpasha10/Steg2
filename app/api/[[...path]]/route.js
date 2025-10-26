@@ -191,10 +191,14 @@ Quick rule-based detection results:
 ${quickResults.map(r => `- ${r.technique}: ${(r.confidence * 100).toFixed(0)}% confidence`).join('\\n')}
 
 Available techniques:
-1. zero-width: Uses invisible Unicode characters (ZWSP, ZWJ, ZWNJ)
+1. zero-width: Uses invisible Unicode characters (ZWSP, ZWJ, ZWNJ, ZWNBSP)
 2. whitespace: Uses spaces and tabs to encode data
 3. homoglyph: Uses visually similar Unicode characters (Latin/Cyrillic)
-4. unicode-normalization: Uses composed/decomposed Unicode forms
+4. unicode-normalization: Uses composed/decomposed Unicode forms (NFC vs NFD)
+5. synonym: Replaces words with synonyms to encode data
+6. frequency: Subtle character frequency manipulation
+7. punctuation: Uses punctuation variations (commas vs semicolons, quote styles)
+8. invisible-ink: HTML with near-invisible color differences
 
 Respond in JSON format:
 {
