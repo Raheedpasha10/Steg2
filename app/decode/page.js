@@ -261,7 +261,16 @@ export default function DecodePage() {
               {/* Manual Technique Selection */}
               <div className="space-y-3">
                 <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Or choose manually:</p>
-                {['zero-width', 'whitespace', 'homoglyph', 'unicode-normalization'].map((technique) => (
+                {[
+                  'zero-width',
+                  'whitespace', 
+                  'homoglyph',
+                  'unicode-normalization',
+                  'synonym',
+                  'frequency',
+                  'punctuation',
+                  'invisible-ink'
+                ].map((technique) => (
                   <TechniqueCard
                     key={technique}
                     technique={technique}
