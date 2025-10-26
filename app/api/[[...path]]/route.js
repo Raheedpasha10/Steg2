@@ -319,6 +319,10 @@ Technique descriptions:
 2. whitespace: Uses spaces/tabs. Medium capacity, low-medium detectability, simple.
 3. homoglyph: Uses lookalike characters. Medium capacity, very low detectability, sophisticated.
 4. unicode-normalization: Uses composed/decomposed Unicode. Low-medium capacity, very low detectability, requires special characters.
+5. synonym: Replaces words with synonyms. Medium capacity, very low detectability, context-dependent.
+6. frequency: Subtle character frequency manipulation. Low capacity, extremely low detectability, advanced.
+7. punctuation: Uses punctuation variations. Medium capacity, low detectability, requires proper punctuation.
+8. invisible-ink: HTML with near-invisible color differences. High capacity, very low detectability, requires HTML support.
 
 Consider:
 - Capacity requirements
